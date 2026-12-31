@@ -91,16 +91,42 @@ class FakeCarHelper
     }
 
     /**
-     * Get one element out of an input array with specified weights to get the distribution
+     * Get one or more unique elements out of an input array with specified weights to get the distribution
      * of the generated elements as you want them.
      *
      * @param  array<int|string, int>  $values  Input array with values as key and weight as value. ['value 1' => 30, 'value 7' => 70]
+     * @return ($count is 1 ? int|string : list<int|string>)
      *
      * @throws Exception
      */
-    public static function getWeighted(array $values, int $count = 1): string|int
+    public static function getWeighted(array $values, int $count = 1): string|int|array
     {
-        // TODO: Implement support for $count > 1
+        if ($count === 1) {
+            return self::pickWeightedKey($values);
+        }
+
+        if ($count > count($values)) {
+            throw new InvalidArgumentException('Count larger than array length.');
+        }
+
+        $picked = [];
+
+        while (count($picked) < $count) {
+            $key      = self::pickWeightedKey($values);
+            $picked[] = $key;
+            unset($values[$key]);
+        }
+
+        return $picked;
+    }
+
+    /**
+     * @param  array<int|string, int>  $values
+     *
+     * @throws Exception
+     */
+    private static function pickWeightedKey(array $values): string|int
+    {
         $currentTotal = 0;
         $firstRand    = random_int(1, 100);
 
