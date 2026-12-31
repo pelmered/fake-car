@@ -18,7 +18,7 @@ jobs:
         with:
           verboseMode: true
           configPath: ./pint.json
-          pintVersion: 1.18.1
+          pintVersion: 1.33.0
 
       - name: Commit linted files
         uses: stefanzweifel/git-auto-commit-action@v5

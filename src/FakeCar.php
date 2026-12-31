@@ -6,7 +6,7 @@ use Exception;
 use Faker\Generator;
 use InvalidArgumentException;
 
-class FakeCar extends \Faker\Provider\Base
+class FakeCar extends Base
 {
     protected const EBCDIC = '0123456789.ABCDEFGH..JKLMN.P.R..STUVWXYZ';
 
@@ -87,7 +87,7 @@ class FakeCar extends \Faker\Provider\Base
      */
     public function vehicleRegistration(string $regex = '[A-Z]{3}-[0-9]{3}'): string
     {
-        //TODO: Set format based on locale
+        // TODO: Set format based on locale
         return static::regexify($regex);
     }
 
@@ -170,7 +170,7 @@ class FakeCar extends \Faker\Provider\Base
      */
     public function vehicleEngineTorque(): string
     {
-        //TODO: Remove check and add to data provider interface in next major version
+        // TODO: Remove check and add to data provider interface in next major version
         $this->isSupported(__FUNCTION__);
 
         /** @phpstan-ignore method.notFound */
@@ -184,7 +184,7 @@ class FakeCar extends \Faker\Provider\Base
      */
     public function vehicleEngineTorqueValue(): string
     {
-        //TODO: Remove check and add to data provider interface in next major version
+        // TODO: Remove check and add to data provider interface in next major version
         $this->isSupported(__FUNCTION__);
 
         /** @phpstan-ignore method.notFound */
@@ -198,7 +198,7 @@ class FakeCar extends \Faker\Provider\Base
      */
     public function vehicleEnginePower(): string
     {
-        //TODO: Remove check and add to data provider interface in next major version
+        // TODO: Remove check and add to data provider interface in next major version
         $this->isSupported(__FUNCTION__);
 
         /** @phpstan-ignore method.notFound */
@@ -212,7 +212,7 @@ class FakeCar extends \Faker\Provider\Base
      */
     public function vehicleEnginePowerValue(): string
     {
-        //TODO: Remove check and add to data provider interface in next major version
+        // TODO: Remove check and add to data provider interface in next major version
         $this->isSupported(__FUNCTION__);
 
         /** @phpstan-ignore method.notFound */
