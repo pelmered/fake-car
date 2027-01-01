@@ -2,7 +2,9 @@
 
 namespace FakeCar\Tests\TestDataProviders;
 
-class BMWFakeCarData extends \Faker\Provider\FakeCarData
+use Faker\Provider\FakeCarData;
+
+class BMWFakeCarData extends FakeCarData
 {
     public static array $brandsWithModels = [
         'BMW' => [

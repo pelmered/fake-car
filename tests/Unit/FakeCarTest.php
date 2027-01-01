@@ -145,7 +145,7 @@ test('get random elements from array', function () {
         }
     }
 
-    $this->expectException(\InvalidArgumentException::class);
+    $this->expectException(InvalidArgumentException::class);
 
     FakeCarHelper::getRandomElementsFromArray($data, 20);
 });
