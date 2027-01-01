@@ -70,6 +70,14 @@ test('vehicle fuel type', function () {
     expect(array_keys(FakeCarData::$vehicleFuelTypes))->toContain($this->faker->vehicleFuelType());
 });
 
+test('multiple vehicle fuel types', function () {
+    $fuelTypes = $this->faker->vehicleFuelType(2);
+
+    expect($fuelTypes)->toBeArray()->toHaveCount(2)
+        ->and(array_unique($fuelTypes))->toHaveCount(2)
+        ->and(array_keys(FakeCarData::$vehicleFuelTypes))->toContain(...$fuelTypes);
+});
+
 test('vehicle door count', function () {
     for ($i = 0; $i < 10; $i++) {
 
@@ -172,6 +180,47 @@ test('get weighted', function () {
 
     expect(FakeCarHelper::getWeighted([]))->toEqual('');
 });
+
+test('get multiple weighted', function () {
+    $data = [
+        'key1' => 100,
+        'key2' => 10,
+        'key3' => 1,
+    ];
+
+    for ($i = 0; $i < 100; $i++) {
+        $result = FakeCarHelper::getWeighted($data, 2);
+
+        expect($result)->toBeArray()->toHaveCount(2)
+            ->and(array_unique($result))->toHaveCount(2)
+            ->and(array_keys($data))->toContain(...$result);
+    }
+
+    expect(FakeCarHelper::getWeighted($data, 3))->toEqualCanonicalizing(array_keys($data))
+        ->and(FakeCarHelper::getWeighted($data, 0))->toBe([]);
+});
+
+test('get multiple weighted respects weights', function () {
+    // NOTE: As this is based on random distribution this test might fail in extremely rare cases.
+    $data = [
+        'key1' => 1,
+        'key2' => 10,
+        'key3' => 100,
+    ];
+
+    $firstPicks = array_fill_keys(array_keys($data), 0);
+
+    for ($i = 0; $i < 1000; $i++) {
+        $firstPicks[FakeCarHelper::getWeighted($data, 2)[0]]++;
+    }
+
+    expect($firstPicks['key3'])->toBeGreaterThan($firstPicks['key2'])
+        ->and($firstPicks['key2'])->toBeGreaterThan($firstPicks['key1']);
+});
+
+test('get weighted throws when count is larger than array length', function () {
+    FakeCarHelper::getWeighted(['key1' => 1, 'key2' => 1], 3);
+})->throws(InvalidArgumentException::class, 'Count larger than array length.');
 
 test('engine power', function () {
     $power = $this->faker->vehicleEnginePower();
